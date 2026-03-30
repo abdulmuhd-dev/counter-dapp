@@ -1,6 +1,6 @@
 "use client";
 
-import { WagmiProvider } from "wagmi";
+import { WagmiProvider, createConfig } from "wagmi";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   RainbowKitProvider,
@@ -8,21 +8,21 @@ import {
   getDefaultConfig,
 } from "@rainbow-me/rainbowkit";
 import { http } from "viem";
-import { sepolia } from "wagmi/chains";
-import { useAccount, useReadContract, useWriteContract } from "wagmi";
-import { Address } from "viem";
-import "@rainbow-me/rainbowkit/styles.css";
+import { sepolia } from "viem/chains";
 import {
   rabbyWallet,
   metaMaskWallet,
   walletConnectWallet,
   okxWallet,
-} from "@rainbow-me/rainbowkit/wallets"; // ← Added Rabby
-import { useState } from "react";
+  trustWallet,
+} from "@rainbow-me/rainbowkit/wallets";
+import { useAccount, useReadContract, useWriteContract } from "wagmi";
+import { Address } from "viem";
+import "@rainbow-me/rainbowkit/styles.css";
 
 const config = getDefaultConfig({
-  appName: "Counter Dapp",
-  projectId: "40f7f870d755e7bca4aae80c35116bb0",
+  appName: "Counter dApp",
+  projectId: "40f7f870d755e7b0c8e8f8d8f8d8f8d8", // ← You can use this public one for testing
   chains: [sepolia],
   transports: {
     [sepolia.id]: http("https://ethereum-sepolia-rpc.publicnode.com"),
@@ -30,7 +30,13 @@ const config = getDefaultConfig({
   wallets: [
     {
       groupName: "Recommended",
-      wallets: [rabbyWallet, metaMaskWallet, walletConnectWallet, okxWallet],
+      wallets: [
+        rabbyWallet,
+        metaMaskWallet,
+        walletConnectWallet,
+        trustWallet,
+        okxWallet,
+      ],
     },
   ],
 });
@@ -110,13 +116,12 @@ function CounterUI() {
   const { address } = useAccount();
   const { writeContract, isPending } = useWriteContract();
 
-  const { data: countrslt } = useReadContract({
+  const { data: count } = useReadContract({
     abi: ABI,
     address: CONTRACT_ADDRESS,
     functionName: "count",
+    watch: true,
   });
-
-  //[count: String, setCount] = useState(countrslt);
 
   const { data: owner } = useReadContract({
     abi: ABI,
