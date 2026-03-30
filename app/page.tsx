@@ -16,9 +16,10 @@ import {
   okxWallet,
   trustWallet,
 } from "@rainbow-me/rainbowkit/wallets";
-import { useAccount, useReadContract, useWriteContract } from "wagmi";
+import { useAccount, useReadContract, useWriteContract, useWaitForTransactionReceipt, useBlockNumber } from "wagmi";
 import { Address } from "viem";
 import "@rainbow-me/rainbowkit/styles.css";
+import { useState } from "react";
 
 const config = getDefaultConfig({
   appName: "Counter dApp",
@@ -114,12 +115,15 @@ export default function Home() {
 
 function CounterUI() {
   const { address } = useAccount();
-  const { writeContract, isPending } = useWriteContract();
-
+  const { writeContractAsync, isPending } = useWriteContract();
+  const {data: blockNumber} = useBlockNumber()
   const { data: count } = useReadContract({
     abi: ABI,
     address: CONTRACT_ADDRESS,
     functionName: "count",
+    query: {
+      enabled:mb blockNumber
+    }
   });
 
   const { data: owner } = useReadContract({
@@ -129,6 +133,29 @@ function CounterUI() {
   });
 
   const isOwner = address?.toLowerCase() === owner?.toLowerCase();
+
+useWaitForTransactionReceipt({
+      hash: txHash,
+});
+
+  const handleWrite = async (functionName: string) => {
+        try {
+                const hash = await writeContractAsync({
+                          abi: ABI,
+                                  address: CONTRACT_ADDRESS,
+                                          functionName,
+                });
+
+                      setTxHash(hash); // triggers confirmation tracking
+        } catch (err) {
+                console.error(err);
+        }
+  };
+        }
+                })
+        }
+  }
+})
 
   return (
     <div style={{ marginTop: "40px" }}>
