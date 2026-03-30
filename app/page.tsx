@@ -120,7 +120,6 @@ function CounterUI() {
     abi: ABI,
     address: CONTRACT_ADDRESS,
     functionName: "count",
-    watch: true,
   });
 
   const { data: owner } = useReadContract({
