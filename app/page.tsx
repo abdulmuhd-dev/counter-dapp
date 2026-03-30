@@ -12,7 +12,13 @@ import { sepolia } from "wagmi/chains";
 import { useAccount, useReadContract, useWriteContract } from "wagmi";
 import { Address } from "viem";
 import "@rainbow-me/rainbowkit/styles.css";
-import { rabbyWallet, metaMaskWallet } from "@rainbow-me/rainbowkit/wallets"; // ← Added Rabby
+import {
+  rabbyWallet,
+  metaMaskWallet,
+  walletConnectWallet,
+  okxWallet,
+} from "@rainbow-me/rainbowkit/wallets"; // ← Added Rabby
+import { useState } from "react";
 
 const config = getDefaultConfig({
   appName: "Counter Dapp",
@@ -24,7 +30,7 @@ const config = getDefaultConfig({
   wallets: [
     {
       groupName: "Recommended",
-      wallets: [rabbyWallet, metaMaskWallet],
+      wallets: [rabbyWallet, metaMaskWallet, walletConnectWallet, okxWallet],
     },
   ],
 });
@@ -104,11 +110,13 @@ function CounterUI() {
   const { address } = useAccount();
   const { writeContract, isPending } = useWriteContract();
 
-  const { data: count } = useReadContract({
+  const { data: countrslt } = useReadContract({
     abi: ABI,
     address: CONTRACT_ADDRESS,
     functionName: "count",
   });
+
+  //[count: String, setCount] = useState(countrslt);
 
   const { data: owner } = useReadContract({
     abi: ABI,
