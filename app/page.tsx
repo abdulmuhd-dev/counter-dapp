@@ -1,20 +1,22 @@
 "use client";
 
-import { WagmiProvider, createConfig } from "wagmi";
+import { WagmiProvider } from "wagmi";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   RainbowKitProvider,
   ConnectButton,
-  getDefaultWallets,
+  getDefaultConfig,
 } from "@rainbow-me/rainbowkit";
 import { http } from "viem";
-import { sepolia } from "viem/chains";
+import { sepolia } from "wagmi/chains";
 import { useAccount, useReadContract, useWriteContract } from "wagmi";
 import { Address } from "viem";
 import "@rainbow-me/rainbowkit/styles.css";
 import { rabbyWallet } from "@rainbow-me/rainbowkit/wallets"; // ← Added Rabby
 
-const config = createConfig({
+const config = getDefaultConfig({
+  appName: "Counter Dapp",
+  projectId: "40f7f870d755e7bca4aae80c35116bb0",
   chains: [sepolia],
   transports: {
     [sepolia.id]: http("https://ethereum-sepolia-rpc.publicnode.com"),
