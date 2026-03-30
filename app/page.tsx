@@ -21,6 +21,12 @@ const config = getDefaultConfig({
   transports: {
     [sepolia.id]: http("https://ethereum-sepolia-rpc.publicnode.com"),
   },
+  wallets: [
+    {
+      groupName: "Recommended",
+      wallets: [rabbyWallet],
+    },
+  ],
 });
 
 const queryClient = new QueryClient();
