@@ -122,7 +122,7 @@ function CounterUI() {
     address: CONTRACT_ADDRESS,
     functionName: "count",
     query: {
-      enabled:mb blockNumber
+      enabled:blockNumber
     }
   });
 
