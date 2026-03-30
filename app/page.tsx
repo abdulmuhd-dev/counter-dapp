@@ -116,13 +116,14 @@ export default function Home() {
 function CounterUI() {
   const { address } = useAccount();
   const { writeContractAsync, isPending } = useWriteContract();
-  const {data: blockNumber} = useBlockNumber()
+  const {data: blockNumber} = useBlockNumber();
+  const txHash, setTxHash useState();
   const { data: count } = useReadContract({
     abi: ABI,
     address: CONTRACT_ADDRESS,
     functionName: "count",
     query: {
-      enabled:blockNumber
+      enabled: blockNumber
     }
   });
 
@@ -140,13 +141,13 @@ useWaitForTransactionReceipt({
 
   const handleWrite = async (functionName: string) => {
         try {
-                const hash = await writeContractAsync({
-                          abi: ABI,
-                                  address: CONTRACT_ADDRESS,
+             const hash = await writeContractAsync({
+             abi: ABI,
+            address: CONTRACT_ADDRESS,
                                           functionName,
                 });
 
-                      setTxHash(hash); // triggers confirmation tracking
+             setTxHash(hash); // triggers confirmation tracking
         } catch (err) {
                 console.error(err);
         }
