@@ -12,7 +12,7 @@ import { sepolia } from "wagmi/chains";
 import { useAccount, useReadContract, useWriteContract } from "wagmi";
 import { Address } from "viem";
 import "@rainbow-me/rainbowkit/styles.css";
-import { rabbyWallet } from "@rainbow-me/rainbowkit/wallets"; // ← Added Rabby
+import { rabbyWallet, metaMaskWallet } from "@rainbow-me/rainbowkit/wallets"; // ← Added Rabby
 
 const config = getDefaultConfig({
   appName: "Counter Dapp",
@@ -24,7 +24,7 @@ const config = getDefaultConfig({
   wallets: [
     {
       groupName: "Recommended",
-      wallets: [rabbyWallet],
+      wallets: [rabbyWallet, metaMaskWallet],
     },
   ],
 });
