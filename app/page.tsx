@@ -26,6 +26,7 @@ import {
 import { Address } from "viem";
 import "@rainbow-me/rainbowkit/styles.css";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 const config = getDefaultConfig({
   appName: "Counter dApp",
@@ -120,6 +121,7 @@ export default function Home() {
 }
 
 function CounterUI() {
+  const route = useRouter();
   const { address } = useAccount();
   const { writeContractAsync, isPending } = useWriteContract();
   const { data: blockNumber } = useBlockNumber();
@@ -141,9 +143,14 @@ function CounterUI() {
 
   const isOwner = address?.toLowerCase() === owner?.toLowerCase();
 
-  useWaitForTransactionReceipt({
+  const { isSuccess, data, isError, isLoading } = useWaitForTransactionReceipt({
     hash: txHash,
   });
+
+  const refreshPage = () => {
+    if (isSuccess) {
+    }
+  };
 
   const handleWrite = async (functionName: string) => {
     try {
@@ -152,7 +159,6 @@ function CounterUI() {
         address: CONTRACT_ADDRESS,
         functionName,
       });
-
       setTxHash(hash); // triggers confirmation tracking
     } catch (err) {
       console.error(err);
@@ -161,7 +167,7 @@ function CounterUI() {
 
   return (
     <div style={{ marginTop: "40px" }}>
-      {txHash}
+      {isLoading ? "Wait..." : "successful"}
       <div style={{ fontSize: "48px", fontWeight: "bold", margin: "20px 0" }}>
         {count !== undefined ? count.toString() : "---"}
       </div>
