@@ -25,7 +25,7 @@ import {
 } from "wagmi";
 import { Address } from "viem";
 import "@rainbow-me/rainbowkit/styles.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 const config = getDefaultConfig({
@@ -126,7 +126,7 @@ function CounterUI() {
   const { writeContractAsync, isPending } = useWriteContract();
   const { data: blockNumber } = useBlockNumber();
   const [txHash, setTxHash] = useState();
-  const { data: count } = useReadContract({
+  const { data: count, refetch: refetchCount } = useReadContract({
     abi: ABI,
     address: CONTRACT_ADDRESS,
     functionName: "count",
@@ -143,14 +143,15 @@ function CounterUI() {
 
   const isOwner = address?.toLowerCase() === owner?.toLowerCase();
 
-  const { isSuccess, data, isError, isLoading } = useWaitForTransactionReceipt({
+  const { isSuccess, isLoading } = useWaitForTransactionReceipt({
     hash: txHash,
   });
 
-  const refreshPage = () => {
+  useEffect(() => {
     if (isSuccess) {
+      refetchCount();
     }
-  };
+  }, [isSuccess, refetchCount]);
 
   const handleWrite = async (functionName: string) => {
     try {
