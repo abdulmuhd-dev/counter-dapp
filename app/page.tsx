@@ -124,7 +124,7 @@ function CounterUI() {
   const route = useRouter();
   const { address } = useAccount();
   const { writeContractAsync, isPending } = useWriteContract();
-  const { data: blockNumber } = useBlockNumber();
+  const { data: blockNumber } = useBlockNumber;
   const [txHash, setTxHash] = useState();
   const { data: count, refetch: refetchCount } = useReadContract({
     abi: ABI,
