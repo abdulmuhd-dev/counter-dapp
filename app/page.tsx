@@ -1,6 +1,6 @@
 "use client";
 
-import { WagmiProvider, createConfig } from "wagmi";
+import { WagmiProvider } from "wagmi";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   RainbowKitProvider,
@@ -21,12 +21,10 @@ import {
   useReadContract,
   useWriteContract,
   useWaitForTransactionReceipt,
-  useBlockNumber,
 } from "wagmi";
 import { Address } from "viem";
 import "@rainbow-me/rainbowkit/styles.css";
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 
 const config = getDefaultConfig({
   appName: "Counter dApp",
@@ -121,18 +119,13 @@ export default function Home() {
 }
 
 function CounterUI() {
-  const route = useRouter();
   const { address } = useAccount();
   const { writeContractAsync, isPending } = useWriteContract();
-  const { data: blockNumber } = useBlockNumber;
   const [txHash, setTxHash] = useState();
   const { data: count, refetch: refetchCount } = useReadContract({
     abi: ABI,
     address: CONTRACT_ADDRESS,
     functionName: "count",
-    query: {
-      enabled: !!blockNumber,
-    },
   });
 
   const { data: owner } = useReadContract({
