@@ -16,7 +16,13 @@ import {
   okxWallet,
   trustWallet,
 } from "@rainbow-me/rainbowkit/wallets";
-import { useAccount, useReadContract, useWriteContract, useWaitForTransactionReceipt, useBlockNumber } from "wagmi";
+import {
+  useAccount,
+  useReadContract,
+  useWriteContract,
+  useWaitForTransactionReceipt,
+  useBlockNumber,
+} from "wagmi";
 import { Address } from "viem";
 import "@rainbow-me/rainbowkit/styles.css";
 import { useState } from "react";
@@ -116,15 +122,15 @@ export default function Home() {
 function CounterUI() {
   const { address } = useAccount();
   const { writeContractAsync, isPending } = useWriteContract();
-  const {data: blockNumber} = useBlockNumber();
-  const txHash, setTxHash useState();
+  const { data: blockNumber } = useBlockNumber();
+  const [txHash, setTxHash] = useState();
   const { data: count } = useReadContract({
     abi: ABI,
     address: CONTRACT_ADDRESS,
     functionName: "count",
     query: {
-      enabled: blockNumber
-    }
+      enabled: !!blockNumber,
+    },
   });
 
   const { data: owner } = useReadContract({
@@ -135,31 +141,27 @@ function CounterUI() {
 
   const isOwner = address?.toLowerCase() === owner?.toLowerCase();
 
-useWaitForTransactionReceipt({
-      hash: txHash,
-});
+  useWaitForTransactionReceipt({
+    hash: txHash,
+  });
 
   const handleWrite = async (functionName: string) => {
-        try {
-             const hash = await writeContractAsync({
-             abi: ABI,
-            address: CONTRACT_ADDRESS,
-                                          functionName,
-                });
+    try {
+      const hash = await writeContractAsync({
+        abi: ABI,
+        address: CONTRACT_ADDRESS,
+        functionName,
+      });
 
-             setTxHash(hash); // triggers confirmation tracking
-        } catch (err) {
-                console.error(err);
-        }
+      setTxHash(hash); // triggers confirmation tracking
+    } catch (err) {
+      console.error(err);
+    }
   };
-        }
-                })
-        }
-  }
-})
 
   return (
     <div style={{ marginTop: "40px" }}>
+      {txHash}
       <div style={{ fontSize: "48px", fontWeight: "bold", margin: "20px 0" }}>
         {count !== undefined ? count.toString() : "---"}
       </div>
@@ -185,39 +187,18 @@ useWaitForTransactionReceipt({
             }}
           >
             <button
-              onClick={() =>
-                writeContract({
-                  abi: ABI,
-                  address: CONTRACT_ADDRESS,
-                  functionName: "increment",
-                })
-              }
+              onClick={() => handleWrite("increment")}
               disabled={isPending}
             >
               Increment
             </button>
             <button
-              onClick={() =>
-                writeContract({
-                  abi: ABI,
-                  address: CONTRACT_ADDRESS,
-                  functionName: "decrement",
-                })
-              }
+              onClick={() => handleWrite("decrement")}
               disabled={isPending}
             >
               Decrement
             </button>
-            <button
-              onClick={() =>
-                writeContract({
-                  abi: ABI,
-                  address: CONTRACT_ADDRESS,
-                  functionName: "reset",
-                })
-              }
-              disabled={isPending}
-            >
+            <button onClick={() => handleWrite("reset")} disabled={isPending}>
               Reset
             </button>
           </div>
