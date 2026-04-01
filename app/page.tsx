@@ -28,7 +28,7 @@ import { useState, useEffect } from "react";
 
 const config = getDefaultConfig({
   appName: "Counter dApp",
-  projectId: "40f7f870d755e7b0c8e8f8d8f8d8f8d8", // ← You can use this public one for testing
+  projectId: "", // ← You can use this public one for testing
   chains: [sepolia],
   transports: {
     [sepolia.id]: http("https://ethereum-sepolia-rpc.publicnode.com"),
